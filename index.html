@@ -181,7 +181,7 @@ section{margin-top:44px;scroll-margin-top:24px}
   </section>
 
   <section id="popular">
-    <div class="sec-head"><h2>인기글</h2><span>주간(11/16~11/22) 조회수 기준</span></div>
+    <div class="sec-head"><h2>인기글</h2><span>주간(11/23~11/29) 조회수 기준</span></div>
     <div class="list" id="list-popular"></div>
   </section>
 
@@ -308,30 +308,30 @@ var events=[
  {t:"노인일자리 2027 모집 시작, 신청 기간·선착순 여부 확인하세요",d:"전국 집중모집 11/27~12/24 — 118만 개, 선착순 아님, 공익 30시간/29만원·역량 60시간/77만원·공동체 연 267만원, 지자체별 접수 기간 따로 확인",date:"12월 24일 마감",url:"https://blog.naver.com/4xxx8/224496453801",start:"2026-11-27",startText:"11월 27일",end:"2026-12-24"},
  {t:"모두의카드 청소년 12월 1일 시작, 경기도 지원과 중복 안 돼요",d:"만 13~18세 청소년도 12/1부터 환급 대상 — 쓴 돈의 20% 또는 기준금액 초과분 중 큰 쪽 자동 적용, 월 15회 이상 탑승 조건, 경기도 청소년 교통비 지원과 중복 불가",date:"날짜 확인 중",dd:"확인 중",url:p("224496632306"),tag:"날짜 확인 중",start:"2026-12-01",startText:"12월 1일",end:"2027-12-31"}
 ];
-/* 직전 인기글 스냅샷(11/09~11/15)의 글 ID 순서. 인기글 갱신 때마다 갱신 전 popular의 URL을 여기로 옮길 것 */
+/* 직전 인기글 스냅샷(11/16~11/22)의 글 ID 순서. 인기글 갱신 때마다 갱신 전 popular의 URL을 여기로 옮길 것 */
 var prevPopular=[
- "https://blog.naver.com/4xxx8/224470681789",
- "https://blog.naver.com/4xxx8/224471404091",
- "https://blog.naver.com/4xxx8/224474350043",
- "https://blog.naver.com/4xxx8/224473952479",
- "https://blog.naver.com/4xxx8/224475532050",
- "https://blog.naver.com/4xxx8/224469811550",
- "https://blog.naver.com/4xxx8/224474790216",
+ "https://blog.naver.com/4xxx8/224478084161",
+ "https://blog.naver.com/4xxx8/224479150256",
+ "https://blog.naver.com/4xxx8/224483177885",
+ "https://blog.naver.com/4xxx8/224483636539",
+ "https://blog.naver.com/4xxx8/224479960127",
  "https://blog.naver.com/4xxx8/224476795760",
- "https://blog.naver.com/4xxx8/224475881512",
- "https://blog.naver.com/4xxx8/224463948588"
+ "https://blog.naver.com/4xxx8/224482814374",
+ "https://blog.naver.com/4xxx8/224481486392",
+ "https://blog.naver.com/4xxx8/224478045859",
+ "https://blog.naver.com/4xxx8/224478481273"
 ];
 var popular=[
+ {t:"스벅 헬로키티 캠프컵 품절대란, 재입고·12월 2일 2차 정리",url:"https://blog.naver.com/4xxx8/224488238804"},
+ {t:"신한 슈퍼솔 슈퍼감사제 이벤트 총정리, 20일간 매일 확인하세요",url:"https://blog.naver.com/4xxx8/224490169488"},
+ {t:"스벅 헬로키티 2차 MD 12월 2일, 캠프컵 재입고 아니에요",url:"https://blog.naver.com/4xxx8/224492532449"},
  {t:"11월 자동차보험 이벤트 조회만 해도 약 4만원",url:"https://blog.naver.com/4xxx8/224478084161"},
- {t:"카카오뱅크 스텔스통장 이벤트, 숨는 통장에 최대 3만원 캐시",url:"https://blog.naver.com/4xxx8/224479150256"},
+ {t:"무신사 무진장 해피포인트 이벤트 총정리, 2가지 다 받으세요",url:"https://blog.naver.com/4xxx8/224491084416"},
+ {t:"7번가피자 네이버페이 50%, 25,000원 결제 조건",url:"https://blog.naver.com/4xxx8/224489495919"},
  {t:"치이카와 클리닉 팝업 예약 11월 23일, 역대 팝업 비교 정리",url:"https://blog.naver.com/4xxx8/224483177885"},
- {t:"요기요 수능 쿠폰 5,000원, 11월 20일까지 등록·사용법",url:"https://blog.naver.com/4xxx8/224483636539"},
- {t:"스타벅스 헬로키티 MD 11월 19일 출시, 8곳 구매처 정리",url:"https://blog.naver.com/4xxx8/224479960127"},
- {t:"더현대 주차요금 2시간 18,000원, 3만원에 1시간 공짜 꿀팁",url:"https://blog.naver.com/4xxx8/224476795760"},
- {t:"KB 체크카드 있는 사람만, 11월 19일 투썸 33% 할인",url:"https://blog.naver.com/4xxx8/224482814374"},
- {t:"커피빈 오로라 5기 기존 4만원이 무료, 11월 19일 모집",url:"https://blog.naver.com/4xxx8/224481486392"},
- {t:"하나증권V 신규·휴면 이벤트 5만·4만+주식 받는 법 정리",url:"https://blog.naver.com/4xxx8/224478045859"},
- {t:"슬램덩크 팝업 12월 현장입장 불가, 11월 17일 예약 오픈",url:"https://blog.naver.com/4xxx8/224478481273"}
+ {t:"전기차 충전카드 6종 총정리, 할인율·한도·단종 비교",url:"https://blog.naver.com/4xxx8/224488092491"},
+ {t:"쿠팡캐시 월 10만원까지 수수료 없이 현금화하는 법",url:"https://blog.naver.com/4xxx8/224480857554"},
+ {t:"더현대 주차 가능한 26곳 총정리, 무료부터 3만원까지",url:"https://blog.naver.com/4xxx8/224487666837"}
 ];
 /* ===== 방문자 오늘 날짜 기준 자동 계산 =====
    TODAY: 방문자가 페이지를 연 날(로컬 날짜). WEEK_END: 그 주의 일요일 */
