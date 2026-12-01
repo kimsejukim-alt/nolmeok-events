@@ -41,6 +41,7 @@ a{color:inherit}
 @media (hover:hover){
 .nav a:hover{border-color:var(--accent);color:var(--accent-deep)}
 .sortbar button:hover{border-color:var(--accent);color:var(--accent-deep)}
+.more-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
 .row:hover{background:rgb(29 30 28 / .04)}
 .pop-row:hover{background:rgb(29 30 28 / .04)}
 }
@@ -90,6 +91,14 @@ section{margin-top:44px;scroll-margin-top:24px}
 .group-label:first-child{margin-top:0}
 .arrow{flex:0 0 auto;color:var(--faint);font-size:18px}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);margin-left:6px;vertical-align:2px}
+
+/* 더 보기 / 접기 */
+.more-btn{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-btn);padding:13px 16px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color 150ms ease-out,color 150ms ease-out,transform 150ms ease-out;-webkit-tap-highlight-color:transparent}
+.more-btn[hidden]{display:none}
+.more-btn:active{transform:scale(.96)}
+.more-btn .chev{display:inline-block;font-size:13px;line-height:1;transition:transform 150ms ease-out}
+.more-btn.open .chev{transform:rotate(180deg)}
+#list-week.collapsed .extra-row{display:none}
 
 /* Popular */
 .pop-row{padding:16px 4px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;text-decoration:none;transition:background-color 150ms ease-out,transform 150ms ease-out;-webkit-tap-highlight-color:transparent}
@@ -162,6 +171,7 @@ section{margin-top:44px;scroll-margin-top:24px}
   <section id="week">
     <div class="sec-head"><h2 id="weekTitle">이번 주에 끝나요</h2><span id="weekSpan">~ 11월 22일</span></div>
     <div class="list" id="list-week"></div>
+    <button type="button" class="more-btn" id="moreWeekBtn" aria-expanded="false" aria-controls="list-week" hidden><span class="more-label">더 보기</span><span class="chev" aria-hidden="true">⌄</span></button>
   </section>
 
   <section id="start">
@@ -172,6 +182,7 @@ section{margin-top:44px;scroll-margin-top:24px}
   <section id="long">
     <div class="sec-head"><h2>천천히 챙겨도 돼요</h2><span>마감 여유 있는 이벤트</span></div>
     <div class="list" id="list-long"></div>
+    <button type="button" class="more-btn" id="moreLongBtn" aria-expanded="false" aria-controls="list-long" hidden><span class="more-label">더 보기</span><span class="chev" aria-hidden="true">⌄</span></button>
   </section>
 
   <section id="popular">
@@ -378,8 +389,8 @@ function sortBy(arr,key){
     return 0;
   });
 }
-function rowHtmlStart(x,badge){
-  return '<a class="row" href="'+x.url+'" target="_blank" rel="noopener">'
+function rowHtmlStart(x,badge,extra){
+  return '<a class="row'+(extra?' extra-row':'')+'" href="'+x.url+'" target="_blank" rel="noopener">'
     +'<div class="row-main"><p class="row-title">'+x.t+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'</p>'
     +(x.d?'<p class="row-desc">'+x.d+'</p>':'')
     +'<p class="row-date">시작 '+x.startText+(x.post?' (글 게시일)':'')+'</p></div>'
@@ -387,6 +398,16 @@ function rowHtmlStart(x,badge){
     +'<span class="arrow" aria-hidden="true">›</span></a>';
 }
 var sortMode='end';
+/* 접기/펼치기 상태 — 정렬 모드를 바꿔도 유지된다 */
+var expandedLong=false;
+var expandedWeek=false;
+function updateMoreBtn(btn,count,expanded){
+  if(count<=0){btn.hidden=true;return;}
+  btn.hidden=false;
+  btn.setAttribute('aria-expanded',expanded?'true':'false');
+  btn.classList.toggle('open',expanded);
+  btn.querySelector('.more-label').textContent=expanded?'접기':'더 보기 ('+count+'개)';
+}
 function renderEvents(){
   var weekEl=document.getElementById('list-week');
   var longEl=document.getElementById('list-long');
@@ -399,21 +420,30 @@ function renderEvents(){
        이미 시작했고 아직 안 끝난 이벤트는 아래에 '진행 중'으로 마감일 가까운 순 */
     var upcoming=sortBy(events.filter(function(x){return x.start>TODAY&&(isUnknown(x)||x.end>=TODAY)}),'start');
     var started=sortBy(events.filter(function(x){return x.start<=TODAY&&(isUnknown(x)||x.end>=TODAY)}),'end');
+    /* 이번 주(WEEK_END) 안에 시작·종료하는 항목만 기본 표시하고,
+       나머지는 extra-row로 표시해 '더 보기' 뒤에 접어 둔다 */
+    var weekHidden=0;
     var html='';
     if(upcoming.length){
-      html+='<p class="group-label">곧 시작해요</p>';
+      var upExtra=upcoming.filter(function(x){return x.start>WEEK_END});
+      weekHidden+=upExtra.length;
+      html+='<p class="group-label'+(upExtra.length===upcoming.length?' extra-row':'')+'">곧 시작해요</p>';
       html+=upcoming.map(function(x){
-        return rowHtmlStart(x,{b:'시작 D-'+dayDiff(x.start,TODAY),s:'시작까지'});
+        return rowHtmlStart(x,{b:'시작 D-'+dayDiff(x.start,TODAY),s:'시작까지'},x.start>WEEK_END);
       }).join('');
     }
     if(started.length){
-      html+='<p class="group-label">진행 중 — 마감 가까운 순</p>';
+      var stExtra=started.filter(function(x){return !isUnknown(x)&&x.end>WEEK_END});
+      weekHidden+=stExtra.length;
+      html+='<p class="group-label'+(stExtra.length===started.length?' extra-row':'')+'">진행 중 — 마감 가까운 순</p>';
       html+=started.map(function(x){
-        return rowHtmlStart(x,{b:'진행 중',s:ddayText(x)});
+        return rowHtmlStart(x,{b:'진행 중',s:ddayText(x)},!isUnknown(x)&&x.end>WEEK_END);
       }).join('');
     }
     if(!html)html='<p class="empty">진행 중이거나 곧 시작하는 이벤트가 없어요.</p>';
     weekEl.innerHTML=html;
+    weekEl.classList.toggle('collapsed',!expandedWeek);
+    updateMoreBtn(document.getElementById('moreWeekBtn'),weekHidden,expandedWeek);
     longSec.style.display='none';
     startSec.style.display='none';
     weekTitle.textContent='이번 주에 시작해요';
@@ -424,7 +454,13 @@ function renderEvents(){
     var weekEvents=sortBy(events.filter(function(x){return !isUnknown(x)&&x.end>=TODAY&&x.end<=WEEK_END}),'end');
     var longEvents=sortBy(events.filter(function(x){return isUnknown(x)||x.end>WEEK_END}),'end');
     weekEl.innerHTML=weekEvents.length?weekEvents.map(rowHtml).join(''):'<p class="empty">이번 주에 끝나는 이벤트가 없어요.</p>';
+    weekEl.classList.remove('collapsed');
+    document.getElementById('moreWeekBtn').hidden=true;
     longEl.innerHTML=longEvents.length?longEvents.map(rowHtml).join(''):'<p class="empty">여유 있는 이벤트가 없어요.</p>';
+    /* 천천히 챙겨도 돼요: 기본은 목록을 접고 '더 보기 (N개)' 버튼만 보인다.
+       0개면 버튼을 숨기고 빈 목록 안내를 그대로 보인다 */
+    longEl.style.display=(longEvents.length&&!expandedLong)?'none':'';
+    updateMoreBtn(document.getElementById('moreLongBtn'),longEvents.length,expandedLong);
     longSec.style.display='';
     startSec.style.display='';
     weekTitle.textContent='이번 주에 끝나요';
@@ -443,6 +479,8 @@ function setSort(mode){
 }
 document.getElementById('sortEnd').addEventListener('click',function(){setSort('end')});
 document.getElementById('sortStart').addEventListener('click',function(){setSort('start')});
+document.getElementById('moreLongBtn').addEventListener('click',function(){expandedLong=!expandedLong;renderEvents()});
+document.getElementById('moreWeekBtn').addEventListener('click',function(){expandedWeek=!expandedWeek;renderEvents()});
 /* 기준일 표시와 섹션 날짜를 방문자 오늘 날짜로 */
 document.getElementById('todayMeta').textContent=todayDate.getFullYear()+'년 '+(todayDate.getMonth()+1)+'월 '+todayDate.getDate()+'일 기준';
 document.getElementById('startSpan').textContent=WEEK_END_LABEL;
