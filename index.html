@@ -15,22 +15,21 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ GETHARVEST — warm cream canvas, one orange flame ============ */
+/* ============ 마감 장부 — cream ledger, ink band, tabular D-day column ============ */
 :root{
-  --bg:#fff8f1; --card:#ffffff; --ink:#1d1e1c; --muted:#615f5c; --faint:#8e8b87;
-  --border:#e9ddd0; --accent:#fa5d00; --accent-ink:#ffffff; --accent-soft:#fff1e6;
+  --bg:#fff8f1; --card:#ffffff; --ink:#1d1e1c; --muted:rgb(29 30 28 / .65); --faint:rgb(29 30 28 / .45);
+  --border:#e9ddd0; --accent:#fa5d00; --accent-deep:#c24e00; --accent-ink:#ffffff; --accent-soft:#fff1e6;
   --radius-card:20px; --radius-btn:16px;
   --shadow:0px 0px 0px 1px oklch(0 0 0 / 0.06),0px 1px 2px -1px oklch(0 0 0 / 0.06),0px 2px 4px 0px oklch(0 0 0 / 0.04);
   --shadow-hover:0px 0px 0px 1px oklch(0 0 0 / 0.08),0px 1px 2px -1px oklch(0 0 0 / 0.08),0px 2px 4px 0px oklch(0 0 0 / 0.06);
-  --display-font:"Noto Serif KR",Georgia,serif;
   --heading-font:"Noto Sans KR",system-ui,sans-serif;
   --body-font:"Noto Sans KR",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body-font);letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body-font);font-size:15px;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
 
@@ -40,32 +39,29 @@ a{color:inherit}
 .urgent{animation:rise 300ms ease-out 100ms both}
 .sortbar{animation:rise 300ms ease-out 200ms both}
 @media (hover:hover){
-.nav a:hover{border-color:var(--accent);color:var(--accent)}
-.sortbar button:hover{border-color:var(--accent);color:var(--accent)}
-.row:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover)}
-.pop-row:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover)}
+.nav a:hover{border-color:var(--accent);color:var(--accent-deep)}
+.sortbar button:hover{border-color:var(--accent);color:var(--accent-deep)}
+.row:hover{background:rgb(29 30 28 / .04)}
+.pop-row:hover{background:rgb(29 30 28 / .04)}
 }
 
-/* Hero */
-.hero{padding:44px 0 8px;text-align:center}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-.hero h1{font-family:var(--display-font);font-weight:600;letter-spacing:-.01em;line-height:1.15;font-size:clamp(38px,7vw,60px);margin:0;font-variant-numeric:lining-nums}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p.sub{margin:16px auto 0;max-width:560px;font-size:17px;font-weight:600;line-height:1.6;color:var(--ink)}
-.hero p.desc{margin:8px auto 0;max-width:540px;font-size:15px;line-height:1.6;color:var(--muted)}
-.meta{margin-top:14px;font-size:13px;color:var(--faint)}
-.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+/* Masthead */
+.hero{padding:36px 0 4px;text-align:left}
+.hero h1{font-family:var(--heading-font);font-weight:700;letter-spacing:-.01em;line-height:1.3;font-size:22px;margin:0}
+.hero p.sub{margin:6px 0 0;font-size:14px;font-weight:500;line-height:1.55;color:var(--muted)}
+.meta{margin-top:6px;font-size:13px;font-weight:500;color:var(--faint)}
+.nav{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin:20px 0 2px}
 .nav a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);transition:border-color 150ms ease-out,color 150ms ease-out,transform 150ms ease-out;-webkit-tap-highlight-color:transparent}
 .nav a:active{transform:scale(.96)}
 
-/* Urgent card */
-.urgent{margin-top:22px;background:var(--card);border:1px solid transparent;border-radius:var(--radius-card);padding:26px 24px;box-shadow:var(--shadow);text-align:left;display:flex;gap:18px;align-items:flex-start}
-.urgent-badge{flex:0 0 auto;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;line-height:1}
-.urgent h2{margin:0;font-family:var(--heading-font);font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em;font-variant-numeric:lining-nums}
-.urgent p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+/* Urgent ink band */
+.urgent{margin-top:22px;background:var(--ink);border-radius:var(--radius-card);padding:26px 24px;text-align:left;display:flex;gap:20px;align-items:center;color:#ffffff}
+.urgent-badge{flex:0 0 auto;color:#ffffff;font-weight:800;font-size:56px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.urgent h2{margin:0;font-family:var(--heading-font);font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em;color:#ffffff}
+.urgent p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:rgb(255 255 255 / .8)}
 .urgent a.cta{display:inline-flex;margin-top:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:var(--radius-btn);transition:transform 150ms ease-out,background-color 150ms ease-out;-webkit-tap-highlight-color:transparent}
 .urgent a.cta:active{transform:scale(.96)}
-.urgent p.dates{margin-top:10px;font-size:13px;color:var(--faint)}
+.urgent p.dates{margin-top:10px;font-size:13px;font-weight:500;color:rgb(255 255 255 / .65)}
 
 /* Sort toggle */
 .sortbar{display:flex;align-items:center;gap:8px;margin-top:36px}
@@ -79,24 +75,24 @@ section{margin-top:44px;scroll-margin-top:24px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
 .sec-head h2{font-family:var(--heading-font);font-weight:700;font-size:26px;line-height:1.2;margin:0;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .sec-head span{font-size:13px;color:var(--faint);white-space:nowrap}
-.list{display:grid;gap:10px}
-.row{background:var(--card);border:1px solid transparent;border-radius:var(--radius-card);padding:18px 20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;text-decoration:none;transition:transform 150ms ease-out,box-shadow 150ms ease-out;-webkit-tap-highlight-color:transparent}
+.list{display:grid;gap:0}
+.row{padding:18px 4px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;text-decoration:none;transition:background-color 150ms ease-out,transform 150ms ease-out;-webkit-tap-highlight-color:transparent}
 .row:active{transform:scale(.96)}
 .row-main{flex:1;min-width:0}
 .row-title{font-size:16px;font-weight:600;line-height:1.4;margin:0}
 .row-desc{font-size:13.5px;line-height:1.55;color:var(--muted);margin:4px 0 0}
-.row-date{font-size:12.5px;color:var(--faint);margin-top:6px}
-.dday{flex:0 0 auto;text-align:center;min-width:52px}
-.dday b{display:block;font-size:15px;line-height:1;color:var(--accent)}
+.row-date{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px}
+.dday{flex:0 0 auto;text-align:center;min-width:64px}
+.dday b{display:block;font-size:20px;font-weight:800;line-height:1;color:var(--accent-deep);font-variant-numeric:tabular-nums}
 .dday span{font-size:11px;color:var(--faint)}
 .dday.start b{white-space:nowrap;font-size:14px}
 .group-label{font-size:13px;font-weight:600;color:var(--faint);margin:8px 2px 0}
 .group-label:first-child{margin-top:0}
 .arrow{flex:0 0 auto;color:var(--faint);font-size:18px}
-.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#fff1e6;color:#c24e00;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);margin-left:6px;vertical-align:2px}
 
 /* Popular */
-.pop-row{background:var(--card);border:1px solid transparent;border-radius:var(--radius-card);padding:16px 20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;text-decoration:none;transition:transform 150ms ease-out,box-shadow 150ms ease-out;-webkit-tap-highlight-color:transparent}
+.pop-row{padding:16px 4px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;text-decoration:none;transition:background-color 150ms ease-out,transform 150ms ease-out;-webkit-tap-highlight-color:transparent}
 .pop-row:active{transform:scale(.96)}
 .pop-rank{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--accent-soft);color:#c24e00;line-height:1}
 .pop-rank.top{background:var(--accent);color:var(--accent-ink)}
@@ -112,16 +108,16 @@ section{margin-top:44px;scroll-margin-top:24px}
 .pop-change.same{color:#8e8b87;font-weight:600}
 
 /* Quiz */
-@media(max-width:640px){.urgent{flex-direction:column}}
+@media(max-width:640px){.urgent{flex-direction:column;align-items:flex-start}}
 .quiz-card{background:var(--card);border:1px solid transparent;border-radius:var(--radius-card);box-shadow:var(--shadow);padding:8px 20px}
 .quiz-item{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
 .quiz-item:last-child{border-bottom:none}
 .quiz-name{flex:1;min-width:0;font-size:14.5px;font-weight:500;line-height:1.45}
-.quiz-ans{flex:0 0 auto;font-size:14.5px;font-weight:700;color:var(--accent);text-align:right;line-height:1.45}
+.quiz-ans{flex:0 0 auto;font-size:14.5px;font-weight:700;color:var(--accent-deep);text-align:right;line-height:1.45}
 .quiz-link{display:block;margin-top:12px;text-align:center;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent);background:var(--accent-soft);padding:12px 18px;border-radius:var(--radius-btn);transition:transform 150ms ease-out,background-color 150ms ease-out;-webkit-tap-highlight-color:transparent}
 .quiz-link:active{transform:scale(.96)}
 
-.empty{font-size:14px;line-height:1.6;color:var(--muted);text-align:center;padding:22px 16px;background:var(--card);border:1px solid transparent;border-radius:var(--radius-card);box-shadow:var(--shadow);margin:0}
+.empty{font-size:14px;line-height:1.6;color:var(--muted);padding:18px 4px;margin:0}
 .notice{margin-top:28px;font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
 .footer{margin-top:36px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .footer a{text-decoration:none;font-weight:600;font-size:14px;padding:12px 20px;border-radius:var(--radius-btn);transition:transform 150ms ease-out,background-color 150ms ease-out,border-color 150ms ease-out;-webkit-tap-highlight-color:transparent}
@@ -135,10 +131,8 @@ section{margin-top:44px;scroll-margin-top:24px}
 
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Nolgo Meokneun Iyagi</p>
-    <h1>놀고먹는<em>이야기</em></h1>
+    <h1>놀고먹는이야기</h1>
     <p class="sub">재테크/앱테크/이벤트/퀴즈 일정 캘린더</p>
-    <p class="desc">이번 주에 끝나는 이벤트부터 길게 가는 혜택까지, 마감 빠른 순으로 정리했어요.</p>
     <p class="meta" id="todayMeta">2026년 11월 17일 기준</p>
     <nav class="nav" aria-label="섹션 이동">
       <a href="#week">이번 주 마감</a>
@@ -154,8 +148,8 @@ section{margin-top:44px;scroll-margin-top:24px}
     <div>
       <h2 id="urgentTitle">가장 먼저 끝나요 — 카카오페이 초코녹이기, 모니모 100% 간식 줍줍</h2>
       <p id="urgentDesc">마감은 11월 19일 전후예요. 호빵부터 피자까지, 꽝 없이 랜덤 쿠폰을 뽑는 따뜻한 겨울 간식 이벤트예요.</p>
-      <p class="dates" id="urgentDates">시작 11월 12일 (글 게시일) · 마감 11월 19일 전후</p>
-      <a class="cta" id="urgentLink" href="https://blog.naver.com/4xxx8/224474350043" target="_blank" rel="noopener">블로그에서 확인하기 →</a>
+      <p class="dates" id="urgentDates">시작 11월 12일 (글 게시일)</p>
+      <a class="cta" id="urgentLink" href="https://blog.naver.com/4xxx8/224474350043" target="_blank" rel="noopener">블로그에서 확인하기</a>
     </div>
   </article>
 
@@ -204,7 +198,7 @@ section{margin-top:44px;scroll-margin-top:24px}
       <div class="quiz-item"><span class="quiz-name">하나원큐 축구Play 퀴즈HANA</span><span class="quiz-ans">조호르 다룰 탁짐</span></div>
       <div class="quiz-item"><span class="quiz-name">NH올원뱅크 디깅퀴즈</span><span class="quiz-ans">O (그렇다)</span></div>
     </div>
-    <a class="quiz-link" href="https://blog.naver.com/4xxx8/224499012333" target="_blank" rel="noopener">12월 1일 퀴즈 글에서 확인하기 →</a>
+    <a class="quiz-link" href="https://blog.naver.com/4xxx8/224499012333" target="_blank" rel="noopener">12월 1일 퀴즈 글에서 확인하기</a>
     <p class="notice">정답은 매일, 회차마다 바뀌어요. 앱에서 문제를 먼저 확인하고 입력하세요. 상금이 소진되면 적립이 안 될 수 있어요.</p>
   </section>
 
@@ -371,7 +365,7 @@ function rowHtml(x){
   return '<a class="row" href="'+x.url+'" target="_blank" rel="noopener">'
     +'<div class="row-main"><p class="row-title">'+x.t+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'</p>'
     +(x.d?'<p class="row-desc">'+x.d+'</p>':'')
-    +'<p class="row-date">시작 '+x.startText+(x.post?' (글 게시일)':'')+' · '+x.date+'</p></div>'
+    +'<p class="row-date">시작 '+x.startText+(x.post?' (글 게시일)':'')+'</p></div>'
     +'<div class="dday"><b>'+info.b+'</b><span>'+info.s+'</span></div>'
     +'<span class="arrow" aria-hidden="true">›</span></a>';
 }
@@ -388,7 +382,7 @@ function rowHtmlStart(x,badge){
   return '<a class="row" href="'+x.url+'" target="_blank" rel="noopener">'
     +'<div class="row-main"><p class="row-title">'+x.t+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'</p>'
     +(x.d?'<p class="row-desc">'+x.d+'</p>':'')
-    +'<p class="row-date">시작 '+x.startText+(x.post?' (글 게시일)':'')+' · '+x.date+'</p></div>'
+    +'<p class="row-date">시작 '+x.startText+(x.post?' (글 게시일)':'')+'</p></div>'
     +'<div class="dday start"><b>'+badge.b+'</b><span>'+badge.s+'</span></div>'
     +'<span class="arrow" aria-hidden="true">›</span></a>';
 }
@@ -466,7 +460,7 @@ document.getElementById('startSpan').textContent=WEEK_END_LABEL;
   }else{
     descEl.textContent=x.d||x.date+' — 자세한 조건은 블로그 글에서 확인하세요.';
   }
-  document.getElementById('urgentDates').textContent='시작 '+x.startText+(x.post?' (글 게시일)':'')+' · '+x.date;
+  document.getElementById('urgentDates').textContent='시작 '+x.startText+(x.post?' (글 게시일)':'');
   document.getElementById('urgentLink').href=x.url;
 })();
 renderEvents();
