@@ -17,10 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ 마감 장부 — cream ledger, ink band, tabular D-day column ============ */
+/* ============ 마감 장부 — Sunrise gradient, plum band, rose accent ============ */
 :root{
-  --bg:#fff8f1; --card:#ffffff; --ink:#1d1e1c; --muted:rgb(29 30 28 / .65); --faint:rgb(29 30 28 / .45);
-  --border:#e9ddd0; --accent:#fa5d00; --accent-deep:#c24e00; --accent-ink:#ffffff; --accent-soft:#fff1e6;
+  --bg:#fee2ce; --sunrise:linear-gradient(to top,#fee2ce 0%,#fdd2c7 33%,#fca3a4 67%,#e78da5 100%);
+  --card:rgb(255 251 247 / .92); --ink:#3a1e2c; --muted:rgb(58 30 44 / .74); --faint:rgb(58 30 44 / .54);
+  --border:rgb(58 30 44 / .14); --accent:#c73e5f; --accent-deep:#9e2a4a; --accent-ink:#ffffff; --accent-soft:#fde3e8;
+  --band:#3d1c2e;
   --radius-card:20px; --radius-btn:16px;
   --shadow:0px 0px 0px 1px oklch(0 0 0 / 0.06),0px 1px 2px -1px oklch(0 0 0 / 0.06),0px 2px 4px 0px oklch(0 0 0 / 0.04);
   --shadow-hover:0px 0px 0px 1px oklch(0 0 0 / 0.08),0px 1px 2px -1px oklch(0 0 0 / 0.08),0px 2px 4px 0px oklch(0 0 0 / 0.06);
@@ -29,7 +31,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body-font);font-size:15px;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--sunrise);background-attachment:fixed;color:var(--ink);font-family:var(--body-font);font-size:15px;letter-spacing:.015em;-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
 
@@ -42,8 +44,8 @@ a{color:inherit}
 .nav a:hover{border-color:var(--accent);color:var(--accent-deep)}
 .sortbar button:hover{border-color:var(--accent);color:var(--accent-deep)}
 .more-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
-.row:hover{background:rgb(29 30 28 / .04)}
-.pop-row:hover{background:rgb(29 30 28 / .04)}
+.row:hover{background:rgb(255 255 255 / .28)}
+.pop-row:hover{background:rgb(255 255 255 / .28)}
 }
 
 /* Masthead */
@@ -56,7 +58,7 @@ a{color:inherit}
 .nav a:active{transform:scale(.96)}
 
 /* Urgent ink band */
-.urgent{margin-top:22px;background:var(--ink);border-radius:var(--radius-card);padding:26px 24px;text-align:left;display:flex;gap:20px;align-items:center;color:#ffffff}
+.urgent{margin-top:22px;background:var(--band);border-radius:var(--radius-card);padding:26px 24px;text-align:left;display:flex;gap:20px;align-items:center;color:#ffffff;box-shadow:var(--shadow)}
 .urgent-badge{flex:0 0 auto;color:#ffffff;font-weight:800;font-size:56px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .urgent h2{margin:0;font-family:var(--heading-font);font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em;color:#ffffff}
 .urgent p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:rgb(255 255 255 / .8)}
@@ -103,7 +105,7 @@ section{margin-top:44px;scroll-margin-top:24px}
 /* Popular */
 .pop-row{padding:16px 4px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;text-decoration:none;transition:background-color 150ms ease-out,transform 150ms ease-out;-webkit-tap-highlight-color:transparent}
 .pop-row:active{transform:scale(.96)}
-.pop-rank{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--accent-soft);color:#c24e00;line-height:1}
+.pop-rank{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--accent-soft);color:var(--accent-deep);line-height:1}
 .pop-rank.top{background:var(--accent);color:var(--accent-ink)}
 .pop-main{flex:1;min-width:0}
 .pop-title{font-size:15.5px;font-weight:600;line-height:1.45;margin:0}
@@ -111,10 +113,10 @@ section{margin-top:44px;scroll-margin-top:24px}
 .pop-views b{display:block;font-size:15px;line-height:1;color:var(--accent)}
 .pop-views span{font-size:11px;color:var(--faint)}
 .pop-change{flex:0 0 auto;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
-.pop-change.up{color:#fa5d00}
-.pop-change.down{color:#6b7c93}
-.pop-change.new{color:#fa5d00;background:#fff1e6;border-radius:999px;padding:4px 8px}
-.pop-change.same{color:#8e8b87;font-weight:600}
+.pop-change.up{color:var(--accent-deep)}
+.pop-change.down{color:#6b5a68}
+.pop-change.new{color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:4px 8px}
+.pop-change.same{color:rgb(58 30 44 / .5);font-weight:600}
 
 /* Quiz */
 @media(max-width:640px){.urgent{flex-direction:column;align-items:flex-start}}
