@@ -14,7 +14,7 @@
 // KV 바인딩 이름: PICKLE_KV (Pages 프로젝트 설정에서 연결)
 
 const STATUS_LABEL = { new: '새 요청', working: '진행 중', done: '완료' };
-const MAX_TEXT = 2000;
+const MAX_TEXT = 8000;
 const MAX_RESULT = 8000;
 
 function esc(s) {
@@ -205,7 +205,7 @@ function renderPage(reqs, ready, notice) {
   <div class="card">
     <h2>새 요청 등록</h2>
     <form method="post" action="/pickle/request">
-      <textarea name="text" rows="3" maxlength="2000" placeholder="피클에게 맡길 일을 적어주세요" required></textarea>
+      <textarea name="text" rows="3" maxlength="8000" placeholder="피클에게 맡길 일을 적어주세요" required></textarea>
       <div class="row">
         <input type="password" name="token" placeholder="토큰" autocomplete="off" required>
         <button type="submit">요청 등록</button>
