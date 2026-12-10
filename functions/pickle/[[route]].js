@@ -87,8 +87,22 @@ function wantsJson(request) {
   return ct.includes('application/json') || acc.includes('application/json');
 }
 
-function redirect(path) {
-  return new Response(null, { status: 303, headers: { location: path } });
+// 브라우저 폼 제출 응답: 빈 303 리다이렉트는 일부 브라우저에서 빈 페이지로 보여서
+// 확인 문구가 있는 HTML 페이지(200)로 답하고 1초 뒤 방으로 자동 이동한다.
+function browserReply(message, ok, backUrl) {
+  const color = ok ? '#2e7d32' : '#b3261e';
+  const bg = ok ? '#e8f5e9' : '#fdecea';
+  const title = ok ? '등록 완료' : '오류';
+  return new Response(`<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="1;url=${esc(backUrl)}">
+<title>${title}</title>
+<style>body{margin:0;font-family:-apple-system,"Noto Sans KR",sans-serif;background:#e8f6f3;color:#1f2a28}.wrap{max-width:640px;margin:0 auto;padding:28px 20px}.box{background:#fff;border:1px solid #cfe8e2;border-radius:16px;padding:18px 20px}.msg{background:${bg};color:${color};border-radius:8px;padding:12px 14px;font-size:15px;margin:0 0 14px}a{color:#0d7a6b}</style>
+</head><body><div class="wrap"><div class="box"><p class="msg">${esc(message)}</p><p><a href="${esc(backUrl)}">방으로 돌아가기</a></p></div></div></body></html>`, {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
 }
 
 function noticeFromQuery(url) {
@@ -109,12 +123,14 @@ function fail(request, err) {
     const status = err === 'token' ? 403 : err === 'notfound' ? 404 : err === 'backend' ? 503 : 400;
     return jsonRes({ ok: false, error: err }, status);
   }
-  return redirect('/pickle/?err=' + err);
+  const msg = { token: '토큰이 맞지 않습니다. 토큰을 확인해 주세요.', empty: '내용을 입력해 주세요.', notfound: '해당 요청 ID를 찾을 수 없습니다.', backend: '아직 연결 준비 중입니다. 잠시 후 다시 시도해 주세요.' }[err] || '오류가 발생했습니다.';
+  return browserReply(msg, false, '/pickle/');
 }
 
 function okReply(request, kind, extra) {
   if (wantsJson(request)) return jsonRes({ ok: true, ...(extra || {}) });
-  return redirect('/pickle/?ok=' + kind);
+  const msg = { request: '요청을 등록했어요. 피클이 5분 안에 확인할 거예요.', result: '결과를 남겼어요.', working: '진행 중으로 표시했어요.' }[kind] || '완료했어요.';
+  return browserReply(msg, true, '/pickle/?ok=' + kind);
 }
 
 async function listRequests(env) {
