@@ -5,6 +5,7 @@
 //   GET  /pickle/            방 페이지 (서버 렌더링 — JS 없이도 요청 목록이 보임)
 //   GET  /pickle/list        요청 목록 JSON
 //   GET  /pickle/health      상태 확인 JSON
+//   GET  /pickle/flag        목록 변경 플래그 {seq} (공개)
 //   POST /pickle/request     새 요청 등록 {text, token}
 //   POST /pickle/result      결과 남기기 {id, result, token} → 완료 처리
 //   POST /pickle/working     진행 중 표시 {id, token}
@@ -134,6 +135,11 @@ async function listRequests(env) {
   } while (cursor && guard < 10);
   out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   return out;
+}
+
+// 목록 변경 플래그: 변경 POST가 성공할 때마다 갱신. 실패해도 본래 요청은 실패 처리하지 않음.
+async function bumpSeq(kv) {
+  try { await kv.put('meta:seq', String(Date.now())); } catch {}
 }
 
 function renderPage(reqs, ready, notice) {
@@ -282,6 +288,12 @@ export async function onRequest(context) {
     return jsonRes({ ok: true, ready });
   }
 
+  if (request.method === 'GET' && path === '/pickle/flag') {
+    if (!ready) return jsonRes({ ok: false, error: 'not_ready' }, 503);
+    const seq = (await kv.get('meta:seq').catch(() => null)) || '0';
+    return jsonRes({ seq });
+  }
+
   if (request.method === 'POST' && path === '/pickle/request') {
     if (!ready) return fail(request, 'backend');
     const body = await readBody(request);
@@ -294,6 +306,7 @@ export async function onRequest(context) {
       createdAt: new Date().toISOString(), status: 'new', result: '', resultAt: 0,
     };
     await kv.put('req:' + rec.id, JSON.stringify(rec));
+    await bumpSeq(kv);
     return okReply(request, 'request', { id: rec.id });
   }
 
@@ -311,6 +324,7 @@ export async function onRequest(context) {
     rec.result = result.slice(0, MAX_RESULT);
     rec.resultAt = Date.now();
     await kv.put('req:' + id, JSON.stringify(rec));
+    await bumpSeq(kv);
     return okReply(request, 'result', { id });
   }
 
@@ -325,6 +339,7 @@ export async function onRequest(context) {
     if (!rec) return fail(request, 'notfound');
     if (rec.status === 'new') rec.status = 'working';
     await kv.put('req:' + id, JSON.stringify(rec));
+    await bumpSeq(kv);
     return okReply(request, 'working', { id });
   }
 
