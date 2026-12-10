@@ -165,19 +165,21 @@ function renderPage(reqs, ready, notice) {
 <meta name="robots" content="noindex, nofollow">
 <title>키링 PC방</title>
 <style>
-  body { margin: 0; font-family: -apple-system, "Noto Sans KR", sans-serif; background: #f6f3ef; color: #222; }
+  body { margin: 0; font-family: -apple-system, "Noto Sans KR", sans-serif; background: #e8f6f3; background-image: radial-gradient(rgba(13, 122, 107, 0.16) 1.2px, transparent 1.2px); background-size: 18px 18px; color: #1f2a28; }
   .wrap { max-width: 640px; margin: 0 auto; padding: 28px 20px 48px; }
-  h1 { font-size: 22px; margin: 0 0 6px; }
-  .sub { color: #666; font-size: 14px; line-height: 1.6; margin: 0 0 20px; }
-  .card { background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
-  .card h2 { font-size: 15px; margin: 0 0 12px; color: #9e2a4a; }
+  .pill { display: inline-block; margin: 0 0 12px; padding: 6px 14px; border-radius: 999px; background: #fff8dc; border: 1px solid #e8d98a; color: #6b5d00; font-size: 13px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .sub { color: #4a5a57; font-size: 14px; line-height: 1.6; margin: 0 0 20px; }
+  .card { background: #fff; border: 1px solid #cfe8e2; border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; position: relative; }
+  .card::after { content: ''; position: absolute; top: 16px; right: 18px; width: 16px; height: 16px; border: 2px solid #cfe8e2; border-radius: 50%; pointer-events: none; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; color: #0d7a6b; }
   .list-title { font-size: 16px; margin: 24px 0 12px; }
-  textarea, input[type="text"], input[type="password"] { box-sizing: border-box; width: 100%; border: 1px solid #d8d2c8; border-radius: 8px; padding: 10px 12px; font-size: 15px; font-family: inherit; margin-bottom: 10px; }
+  textarea, input[type="text"], input[type="password"] { box-sizing: border-box; width: 100%; border: 1px solid #c9ddd8; border-radius: 8px; padding: 10px 12px; font-size: 15px; font-family: inherit; margin-bottom: 10px; }
   textarea { resize: vertical; }
-  button { background: #9e2a4a; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
-  button:hover { background: #85223e; }
-  .row { display: flex; gap: 10px; }
-  .row input { flex: 1; }
+  button { background: #0d7a6b; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #0a6357; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row input { flex: 1; min-width: 140px; }
   .row button { flex-shrink: 0; }
   .hint { color: #888; font-size: 13px; margin: 4px 0 0; line-height: 1.6; }
   .banner { border-radius: 8px; padding: 12px 14px; font-size: 14px; margin: 0 0 14px; }
@@ -200,7 +202,8 @@ function renderPage(reqs, ready, notice) {
 </head>
 <body>
 <div class="wrap">
-  <h1>키링 PC방</h1>
+  <p class="pill">🔑 주기적으로 확인해요</p>
+  <h1>🗝️ 키링 PC방 🔑✨</h1>
   <p class="sub">PC에서 적어두면 키링이 주기적으로 확인해 실행합니다. 결제·비밀번호 입력·최종 예약 확정은 키링이 하지 않고 '확인 필요'로 알려줍니다.</p>
   ${banner}${readyNote}
   <div class="card">
