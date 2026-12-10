@@ -263,6 +263,12 @@ function renderPage(reqs, ready, notice) {
   try {
     var saved = localStorage.getItem('pickle_token') || '';
     document.querySelectorAll('input[name="token"]').forEach(function (el) { if (saved) el.value = saved; });
+    var pre = '';
+    try { pre = new URLSearchParams(location.search).get('text') || ''; } catch (e) {}
+    if (pre) {
+      var ta = document.querySelector('form[action="/pickle/request"] textarea[name="text"]');
+      if (ta && !ta.value) ta.value = pre;
+    }
     document.querySelectorAll('form').forEach(function (f) {
       f.addEventListener('submit', function () {
         var t = f.querySelector('input[name="token"]');
