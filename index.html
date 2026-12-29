@@ -195,7 +195,7 @@ section{margin-top:44px;scroll-margin-top:24px}
   </section>
 
   <section id="popular">
-    <div class="sec-head"><h2>인기글</h2><span>주간(12/14~12/20) 조회수 기준</span></div>
+    <div class="sec-head"><h2>인기글</h2><span>주간(12/21~12/27) 조회수 기준</span></div>
     <div class="list" id="list-popular"></div>
   </section>
 
@@ -407,30 +407,31 @@ var events=[
  {t:"맥도날드 행운버거 2027, 카리나 포토카드 가격과 구매법",d:"12월 28일 오전 10:30부터 소진 시까지 — 행운버거 골드 스페셜팩 9,700원, 카리나 포토카드 3종과 기부증 포함, 판매 개당 100원 기부, 매장 카운터·키오스크·맥드라이브에서만 판매",date:"날짜 확인 중",dd:"확인 중",url:p("224535247398"),tag:"날짜 확인 중",start:"2026-12-28",startText:"12월 28일",end:"2027-12-31"},
  {t:"스타벅스 숀더쉽 콜라보 MD 14종 가격, 오거나이저 조건",d:"2027년 1월 1일~27일 숀더쉽 콜라보 MD 14종 — 온라인 8곳에서 1월 1일 오전 7시 판매 시작, 오거나이저 증정 조건은 글에서 확인",date:"1월 27일 마감",url:p("224535026016"),start:"2027-01-01",startText:"1월 1일",end:"2027-01-27"}
 ];
-/* 직전 인기글 스냅샷(12/07~12/13)의 글 ID 순서. 인기글 갱신 때마다 갱신 전 popular의 URL을 여기로 옮길 것 */
+/* 직전 인기글 스냅샷(12/14~12/20)의 글 ID 순서. 인기글 갱신 때마다 갱신 전 popular의 URL을 여기로 옮길 것 */
 var prevPopular=[
- "https://blog.naver.com/4xxx8/224508956500",
- "https://blog.naver.com/4xxx8/224507404717",
- "https://blog.naver.com/4xxx8/224499640640",
- "https://blog.naver.com/4xxx8/224490169488",
- "https://blog.naver.com/4xxx8/224506211975",
- "https://blog.naver.com/4xxx8/224508964812",
- "https://blog.naver.com/4xxx8/224511193495",
+ "https://blog.naver.com/4xxx8/224521205150",
+ "https://blog.naver.com/4xxx8/224521207534",
  "https://blog.naver.com/4xxx8/224501022245",
  "https://blog.naver.com/4xxx8/224478084161",
- "https://blog.naver.com/4xxx8/224506634734"
+ "https://blog.naver.com/4xxx8/224521046609",
+ "https://blog.naver.com/4xxx8/224498782094",
+ "https://blog.naver.com/4xxx8/224514643399",
+ "https://blog.naver.com/4xxx8/224522344248",
+ "https://blog.naver.com/4xxx8/224514974328",
+ "https://blog.naver.com/4xxx8/224516456384"
 ];
 var popular=[
- {t:"신한 에이스 블루라벨 단종 12/22, 연회비 70만원 본전 계산",url:"https://blog.naver.com/4xxx8/224521205150"},
- {t:"신한 에이스 블루라벨 호텔 멤버십, 트레비·클럽조선 본전 계산",url:"https://blog.naver.com/4xxx8/224521207534"},
- {t:"배민클럽 티빙팩, 990원 소문과 실제 가격 7,490원의 차이",url:"https://blog.naver.com/4xxx8/224501022245"},
- {t:"11월 자동차보험 조회만 해도 약 4만원",url:"https://blog.naver.com/4xxx8/224478084161"},
- {t:"261218 오늘의 퀴즈 정답 모음 (디깅·비트버니·hpoint 등)",url:"https://blog.naver.com/4xxx8/224521046609"},
- {t:"유플투쁠 12월, 피자헛, 스타벅스, 공차 등 할인 일정 정리",url:"https://blog.naver.com/4xxx8/224498782094"},
- {t:"스타벅스 콜라보 포켓몬 중국 가격 총정리, 한국은 언제 출시?",url:"https://blog.naver.com/4xxx8/224514643399"},
- {t:"261219 오늘의 퀴즈 정답 모음 (쏠퀴즈·하나원큐·카카오뱅크 등)",url:"https://blog.naver.com/4xxx8/224522344248"},
- {t:"261214 오늘의 퀴즈 정답 모음 (디깅·hpoint·나만의닥터 등)",url:"https://blog.naver.com/4xxx8/224514974328"},
- {t:"261215 오늘의 퀴즈 정답 모음 (디깅·하나축구·나만의닥터 등)",url:"https://blog.naver.com/4xxx8/224516456384"}
+ {rank:1,t:"이불수거세탁 가격 비교, 세탁특공대·크린토피아·런드리고",url:"https://blog.naver.com/4xxx8/224525900662"},
+ {rank:2,t:"아티제 할인 네이버페이 30%·쿠차라 20%, 12월 30일까지",url:"https://blog.naver.com/4xxx8/224528898559"},
+ {rank:3,t:"롯데면세점 토스 15% 쿠폰, 최대 5만원 받는 조건",url:"https://blog.naver.com/4xxx8/224527514583"},
+ {rank:4,t:"261221 오늘의 퀴즈 정답 모음 (디깅·쏠퀴즈·hpoint 등)",url:"https://blog.naver.com/4xxx8/224524493387"},
+ {rank:5,t:"신한 에이스 블루라벨 호텔 멤버십, 트레비·클럽조선 본전 계산",url:"https://blog.naver.com/4xxx8/224521207534"},
+ {rank:6,t:"261226 오늘의 퀴즈 정답 모음 (hpoint·kb퀴즈·쏠퀴즈 등)",url:"https://blog.naver.com/4xxx8/224530993135"},
+ {rank:7,t:"261223 오늘의 퀴즈 정답 모음 (디깅·hpoint·축구퀴즈 등)",url:"https://blog.naver.com/4xxx8/224527270715"},
+ {rank:8,t:"SKT 베스트99 이상 T우주 OTT 0원, 12월 31일 마감",url:"https://blog.naver.com/4xxx8/224524748944"},
+ {rank:9,t:"구글플레이 기프트카드 편의점 10% 추가충전 조건과 함정",url:"https://blog.naver.com/4xxx8/224521134887"},
+ {rank:10,t:"배민클럽 티빙팩, 990원 소문과 실제 가격 7,490원의 차이",url:"https://blog.naver.com/4xxx8/224501022245"},
+ {rank:10,t:"스타벅스 실물카드 5만원 충전 1+1 쿠폰, 3장 받는 법",url:"https://blog.naver.com/4xxx8/224523901419"}
 ];
 /* ===== 방문자 오늘 날짜 기준 자동 계산 =====
    TODAY: 방문자가 페이지를 연 날(로컬 날짜). WEEK_END: 그 주의 일요일 */
@@ -601,18 +602,19 @@ document.getElementById('list-start').innerHTML=startEvents.length?startEvents.m
 document.querySelector('.nav a[href="#start"]').addEventListener('click',function(){
   if(sortMode==='start'){setSort('end');}
 });
-function popChange(x,i){
+function popChange(x){
   var prev=prevPopular.indexOf(x.url);
+  var cur=x.rank-1;
   if(prev===-1)return '<span class="pop-change new">NEW</span>';
-  if(prev===i)return '<span class="pop-change same">–</span>';
-  if(prev>i)return '<span class="pop-change up">▲'+(prev-i)+'</span>';
-  return '<span class="pop-change down">▼'+(i-prev)+'</span>';
+  if(prev===cur)return '<span class="pop-change same">–</span>';
+  if(prev>cur)return '<span class="pop-change up">▲'+(prev-cur)+'</span>';
+  return '<span class="pop-change down">▼'+(cur-prev)+'</span>';
 }
-document.getElementById('list-popular').innerHTML=popular.map(function(x,i){
+document.getElementById('list-popular').innerHTML=popular.map(function(x){
   return '<a class="pop-row" href="'+x.url+'" target="_blank" rel="noopener">'
-    +'<span class="pop-rank'+(i<3?' top':'')+'">'+(i+1)+'</span>'
+    +'<span class="pop-rank'+(x.rank<=3?' top':'')+'">'+x.rank+'</span>'
     +'<div class="pop-main"><p class="pop-title">'+x.t+'</p></div>'
-    +popChange(x,i)
+    +popChange(x)
     +'<span class="arrow" aria-hidden="true">›</span></a>';
 }).join('');
 </script>
